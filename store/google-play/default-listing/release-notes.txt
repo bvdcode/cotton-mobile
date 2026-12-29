@@ -1,1 +1,1 @@
-Restores session recovery and background synchronization fixes. Stores access and refresh tokens together to prevent mixed pairs after interrupted saves. Updates Cotton SDK to 0.5.22.
+Moves the app to .NET 11 and MAUI 11. Updates Cotton SDK to 0.6.4. Retries uploads after interrupted secure connections. Removes extra introductory text from the profile screen.

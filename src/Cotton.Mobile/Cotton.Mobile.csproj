@@ -20,6 +20,7 @@
 		<CottonBrandMarkBaseSize>128,128</CottonBrandMarkBaseSize>
 
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+		<MauiEnableFullReadyToRun>true</MauiEnableFullReadyToRun>
 
 		<ApplicationTitle>Cotton Cloud</ApplicationTitle>
 		<ApplicationTitle Condition="'$(Configuration)' == 'Debug'">Cotton Cloud Dev</ApplicationTitle>

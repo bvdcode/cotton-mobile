@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
-    <CottonSdkVersion>0.5.22</CottonSdkVersion>
+    <CottonSdkVersion>0.6.4</CottonSdkVersion>
     <EasyExtensionsAnalyzersVersion>4.0.4</EasyExtensionsAnalyzersVersion>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

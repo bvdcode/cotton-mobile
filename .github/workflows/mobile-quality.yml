@@ -60,6 +60,9 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: Install pinned workload set
+        run: dotnet workload restore "$TEST_PROJECT_PATH"
+
       - name: Restore test project
         run: dotnet restore "$TEST_PROJECT_PATH"
 

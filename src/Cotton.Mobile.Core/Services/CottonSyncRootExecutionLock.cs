@@ -7,7 +7,7 @@ namespace Cotton.Mobile.Services
     {
         private readonly Lock _gate = new();
         private readonly Dictionary<string, CottonSyncRootExecutionLockEntry> _entries =
-            new(StringComparer.Ordinal);
+            [with(StringComparer.Ordinal)];
 
         internal int ActiveEntryCount
         {

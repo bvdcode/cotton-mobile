@@ -75,7 +75,7 @@ namespace Cotton.Mobile.Services
                 return [];
             }
 
-            Dictionary<string, string> normalized = new(StringComparer.Ordinal);
+            Dictionary<string, string> normalized = [with(StringComparer.Ordinal)];
             foreach (KeyValuePair<string, string> item in metadata)
             {
                 if (string.IsNullOrWhiteSpace(item.Key) || string.IsNullOrWhiteSpace(item.Value))

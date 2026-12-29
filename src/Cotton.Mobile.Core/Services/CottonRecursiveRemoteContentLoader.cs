@@ -26,7 +26,7 @@ namespace Cotton.Mobile.Services
             HashSet<string>? selectedFolders = null;
             if (selectedFilePaths is not null)
             {
-                selectedFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                selectedFolders = [with(StringComparer.OrdinalIgnoreCase)];
                 foreach (string path in selectedFilePaths)
                 {
                     for (int slash = path.IndexOf('/'); slash >= 0; slash = path.IndexOf('/', slash + 1))

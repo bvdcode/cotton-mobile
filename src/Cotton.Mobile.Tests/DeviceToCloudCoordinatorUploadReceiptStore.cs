@@ -35,7 +35,7 @@ namespace Cotton.Mobile.Tests
                 root.Id,
                 out Dictionary<string, CottonUploadReceiptSnapshot>? receipts))
             {
-                receipts = new Dictionary<string, CottonUploadReceiptSnapshot>(StringComparer.Ordinal);
+                receipts = [with(StringComparer.Ordinal)];
                 _receiptsByRootId.Add(root.Id, receipts);
             }
 

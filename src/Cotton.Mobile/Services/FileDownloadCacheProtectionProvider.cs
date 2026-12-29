@@ -39,7 +39,7 @@ namespace Cotton.Mobile.Services
                 return [];
             }
 
-            HashSet<string> protectedDirectories = new(StringComparer.Ordinal);
+            HashSet<string> protectedDirectories = [with(StringComparer.Ordinal)];
             try
             {
                 foreach (string manifestPath in Directory.EnumerateFiles(

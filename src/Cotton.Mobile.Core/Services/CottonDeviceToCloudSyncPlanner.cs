@@ -16,7 +16,7 @@ namespace Cotton.Mobile.Services
 
             CottonDeviceToCloudSyncIndex index = new(localContent, remoteContent, uploadReceipts);
             CottonDeviceToCloudSyncItemPlanner itemPlanner = new(root, index);
-            HashSet<string> requiredFolderPaths = new(StringComparer.OrdinalIgnoreCase);
+            HashSet<string> requiredFolderPaths = [with(StringComparer.OrdinalIgnoreCase)];
             List<CottonDeviceToCloudSyncPlanItem> fileItems = [];
             foreach (CottonDeviceToCloudLocalItemSnapshot localFile in localContent.Items
                 .Where(item => item.ItemType == CottonFileBrowserEntryType.File)

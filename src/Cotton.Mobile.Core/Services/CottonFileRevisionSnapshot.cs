@@ -38,7 +38,7 @@ namespace Cotton.Mobile.Services
             IReadOnlyDictionary<string, string>? metadata)
         {
             Dictionary<string, string> values = metadata is null
-                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                ? [with(StringComparer.Ordinal)]
                 : new Dictionary<string, string>(metadata, StringComparer.Ordinal);
             return new ReadOnlyDictionary<string, string>(values);
         }

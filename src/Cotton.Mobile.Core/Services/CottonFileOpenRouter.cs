@@ -20,14 +20,14 @@ namespace Cotton.Mobile.Services
         public static string UnknownOpenUnavailableStatus => CoreResources.UnknownOpenUnavailable;
 
         private static readonly HashSet<string> ArchiveFileExtensions =
-            new(StringComparer.OrdinalIgnoreCase)
-            {
+            [
+                with(StringComparer.OrdinalIgnoreCase),
                 ".7z",
                 ".gz",
                 ".rar",
                 ".tar",
                 ".zip",
-            };
+            ];
 
         public static CottonFileOpenRoute CreateRoute(
             CottonFileBrowserEntry file,

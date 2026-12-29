@@ -11,7 +11,7 @@ namespace Cotton.Mobile.Tests
     {
         public const int ChunkSize = 4 * 1024 * 1024;
 
-        public Dictionary<string, byte[]> Chunks { get; } = new(StringComparer.Ordinal);
+        public Dictionary<string, byte[]> Chunks { get; } = [with(StringComparer.Ordinal)];
 
         public List<string> UploadedHashes { get; } = [];
 
@@ -31,7 +31,7 @@ namespace Cotton.Mobile.Tests
 
         public bool LoseUpdateResponse { get; set; }
 
-        public Dictionary<string, string> ExistingMetadata { get; } = new(StringComparer.Ordinal);
+        public Dictionary<string, string> ExistingMetadata { get; } = [with(StringComparer.Ordinal)];
 
         public NodeFileManifestDto? UpdatedFile { get; private set; }
 

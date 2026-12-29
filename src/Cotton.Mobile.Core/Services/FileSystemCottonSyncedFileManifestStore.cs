@@ -180,8 +180,8 @@ namespace Cotton.Mobile.Services
         {
             List<CottonSyncedFileSnapshot> source = [.. items];
             HashSet<Guid> fileIds = [];
-            HashSet<string> relativePaths = new(StringComparer.OrdinalIgnoreCase);
-            List<CottonSyncedFileSnapshot> result = new(source.Count);
+            HashSet<string> relativePaths = [with(StringComparer.OrdinalIgnoreCase)];
+            List<CottonSyncedFileSnapshot> result = [with(source.Count)];
 
             for (int index = source.Count - 1; index >= 0; index--)
             {

@@ -72,7 +72,7 @@ namespace Cotton.Mobile.Services
         private static Dictionary<string, CottonDeviceToCloudLocalItemSnapshot> CreateLocalItemMap(
             CottonDeviceToCloudLocalContentSnapshot localContent)
         {
-            Dictionary<string, CottonDeviceToCloudLocalItemSnapshot> result = new(StringComparer.OrdinalIgnoreCase);
+            Dictionary<string, CottonDeviceToCloudLocalItemSnapshot> result = [with(StringComparer.OrdinalIgnoreCase)];
             foreach (CottonDeviceToCloudLocalItemSnapshot localItem in localContent.Items)
             {
                 if (!result.TryAdd(localItem.RelativePath, localItem))
@@ -89,7 +89,7 @@ namespace Cotton.Mobile.Services
         private static Dictionary<string, CottonDeviceToCloudRemoteItemSnapshot> CreateRemotePathMap(
             CottonDeviceToCloudRemoteContentSnapshot remoteContent)
         {
-            Dictionary<string, CottonDeviceToCloudRemoteItemSnapshot> result = new(StringComparer.OrdinalIgnoreCase);
+            Dictionary<string, CottonDeviceToCloudRemoteItemSnapshot> result = [with(StringComparer.OrdinalIgnoreCase)];
             foreach (CottonDeviceToCloudRemoteItemSnapshot remoteItem in remoteContent.Items)
             {
                 if (!result.TryAdd(remoteItem.RelativePath, remoteItem))
@@ -106,7 +106,7 @@ namespace Cotton.Mobile.Services
         private static Dictionary<string, CottonUploadReceiptSnapshot> CreateReceiptSourceMap(
             IEnumerable<CottonUploadReceiptSnapshot> uploadReceipts)
         {
-            Dictionary<string, CottonUploadReceiptSnapshot> result = new(StringComparer.Ordinal);
+            Dictionary<string, CottonUploadReceiptSnapshot> result = [with(StringComparer.Ordinal)];
             HashSet<Guid> operationIds = [];
             foreach (CottonUploadReceiptSnapshot receipt in uploadReceipts)
             {

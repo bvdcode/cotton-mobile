@@ -68,7 +68,7 @@ namespace Cotton.Mobile.Services
 
             IReadOnlyList<CottonSyncRootSnapshot> roots =
                 await _rootStore.LoadAsync(instanceUri, cancellationToken).ConfigureAwait(false);
-            List<CottonDeviceToCloudSyncRootRunResult> results = new(roots.Count);
+            List<CottonDeviceToCloudSyncRootRunResult> results = [with(roots.Count)];
 
             foreach (CottonSyncRootSnapshot root in roots)
             {

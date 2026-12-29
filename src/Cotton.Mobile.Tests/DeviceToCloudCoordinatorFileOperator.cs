@@ -6,7 +6,7 @@ namespace Cotton.Mobile.Tests
     internal class DeviceToCloudCoordinatorFileOperator : ICottonDeviceToCloudSyncFileOperator
     {
         private readonly Dictionary<string, (Guid FileId, string ETag)> _uploadResults =
-            new(StringComparer.Ordinal);
+            [with(StringComparer.Ordinal)];
 
         public List<CottonDeviceToCloudSyncPlanItem> UploadedItems { get; } = [];
 

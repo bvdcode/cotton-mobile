@@ -4,7 +4,7 @@ namespace Cotton.Mobile.Tests
 {
     internal class TestSecureStorage : ISecureStorage
     {
-        public Dictionary<string, string> Values { get; } = new(StringComparer.Ordinal);
+        public Dictionary<string, string> Values { get; } = [with(StringComparer.Ordinal)];
         public List<string> Reads { get; } = [];
         public List<string> Writes { get; } = [];
         public List<string> Removes { get; } = [];

@@ -37,7 +37,7 @@ namespace Cotton.Mobile.Services
 
             string[] filePaths = Directory.GetFiles(directory, $"*{ReceiptFileExtension}", SearchOption.TopDirectoryOnly);
             Array.Sort(filePaths, StringComparer.Ordinal);
-            Dictionary<string, CottonUploadReceiptSnapshot> receiptsBySourceId = new(StringComparer.Ordinal);
+            Dictionary<string, CottonUploadReceiptSnapshot> receiptsBySourceId = [with(StringComparer.Ordinal)];
             foreach (string filePath in filePaths)
             {
                 cancellationToken.ThrowIfCancellationRequested();

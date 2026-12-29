@@ -118,7 +118,7 @@ namespace Cotton.Mobile.Platforms.Android
         {
             ContentResolver resolver = GetContentResolver();
             Dictionary<string, CottonDeviceToCloudLocalItemSnapshot> items =
-                new(StringComparer.OrdinalIgnoreCase);
+                [with(StringComparer.OrdinalIgnoreCase)];
             List<CottonDeviceToCloudLocalProblemSnapshot> problems = [];
             List<CottonContentRevisionSnapshot> revisions = [];
             AndroidMediaStoreScanStatistics statistics = new();

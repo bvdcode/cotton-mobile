@@ -5,8 +5,9 @@ namespace Cotton.Mobile.Services
 {
     public static class CottonSensitiveFileCachePolicy
     {
-        private static readonly HashSet<string> SensitiveFileExtensions = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> SensitiveFileExtensions =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".age",
             ".asc",
             ".cer",
@@ -23,10 +24,11 @@ namespace Cotton.Mobile.Services
             ".pem",
             ".pfx",
             ".pgp",
-        };
+        ];
 
-        private static readonly HashSet<string> SensitiveFileNames = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> SensitiveFileNames =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".dockercfg",
             ".env",
             ".netrc",
@@ -40,10 +42,11 @@ namespace Cotton.Mobile.Services
             "id_ed25519",
             "id_rsa",
             "secrets.json",
-        };
+        ];
 
-        private static readonly HashSet<string> SensitiveContentTypes = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> SensitiveContentTypes =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             "application/pgp-encrypted",
             "application/pgp-keys",
             "application/pgp-signature",
@@ -56,10 +59,11 @@ namespace Cotton.Mobile.Services
             "application/x-keepass2",
             "application/x-pem-file",
             "application/x-pkcs12",
-        };
+        ];
 
-        private static readonly HashSet<string> SensitiveNameParts = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> SensitiveNameParts =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             "credential",
             "credentials",
             "passwd",
@@ -69,7 +73,7 @@ namespace Cotton.Mobile.Services
             "secrets",
             "token",
             "tokens",
-        };
+        ];
 
         private static readonly string[] SensitiveNamePhrases =
         [

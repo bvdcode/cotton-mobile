@@ -5,8 +5,9 @@ namespace Cotton.Mobile.Services
 {
     public static class CottonFileKindClassifier
     {
-        private static readonly HashSet<string> TextFileExtensions = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> TextFileExtensions =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".bash",
             ".c",
             ".cc",
@@ -51,10 +52,11 @@ namespace Cotton.Mobile.Services
             ".yaml",
             ".yml",
             ".zsh",
-        };
+        ];
 
-        private static readonly HashSet<string> TextFileNames = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> TextFileNames =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".editorconfig",
             ".gitattributes",
             ".gitignore",
@@ -62,10 +64,11 @@ namespace Cotton.Mobile.Services
             "LICENSE",
             "Makefile",
             "README",
-        };
+        ];
 
-        private static readonly HashSet<string> TextContentTypes = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> TextContentTypes =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             "application/javascript",
             "application/json",
             "application/markdown",
@@ -83,10 +86,11 @@ namespace Cotton.Mobile.Services
             "text/x-java-source",
             "text/x-python",
             "text/x-shellscript",
-        };
+        ];
 
-        private static readonly HashSet<string> DocumentFileExtensions = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> DocumentFileExtensions =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".doc",
             ".docx",
             ".odp",
@@ -97,10 +101,11 @@ namespace Cotton.Mobile.Services
             ".rtf",
             ".xls",
             ".xlsx",
-        };
+        ];
 
-        private static readonly HashSet<string> DocumentContentTypes = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> DocumentContentTypes =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             "application/msword",
             "application/rtf",
             "application/vnd.ms-excel",
@@ -111,7 +116,7 @@ namespace Cotton.Mobile.Services
             "application/vnd.openxmlformats-officedocument.presentationml.presentation",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        };
+        ];
 
         public static CottonFileKind ResolveKind(string? name, string? contentType)
         {

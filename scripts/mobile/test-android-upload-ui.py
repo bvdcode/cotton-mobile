@@ -464,7 +464,7 @@ def check_tab_navigation(
     """Exercise UraniumUI tab navigation and preserve the cached dashboard."""
     profile = find_action_button(hierarchy, "Profile")
     tap_node(emulator, profile)
-    wait_for_message(emulator, "Your Cotton Cloud connection and app settings.")
+    wait_for_message(emulator, "Privacy policy")
     profile_hierarchy = capture(emulator, directory, f"{name}-profile")
     assert_message(profile_hierarchy, "Profile")
 

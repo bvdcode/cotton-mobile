@@ -49,7 +49,20 @@ namespace Cotton.Mobile.Tests
         [InlineData(WebExceptionStatus.SendFailure)]
         public void AndroidNetworkFailuresRemainRetryable(WebExceptionStatus status)
         {
-            WebException exception = new("Network unavailable", status);
+            HttpRequestException exception = CreateTransportFailure(status);
+
+            CottonAutomaticSyncFailureKind actual = CottonAutomaticSyncFailureClassifier.Classify(exception);
+
+            Assert.Equal(CottonAutomaticSyncFailureKind.NetworkUnavailable, actual);
+            Assert.True(CottonAutomaticSyncRetryPolicy.IsRetryable(actual));
+        }
+
+        [Fact]
+        public void InterruptedAndroidRequestRemainsRetryable()
+        {
+            HttpRequestException exception = CreateTransportFailure(
+                WebExceptionStatus.UnknownError,
+                new IOException("Connection reset"));
 
             CottonAutomaticSyncFailureKind actual = CottonAutomaticSyncFailureClassifier.Classify(exception);
 
@@ -60,7 +73,7 @@ namespace Cotton.Mobile.Tests
         [Fact]
         public void AndroidNetworkTimeoutRemainsRetryable()
         {
-            WebException exception = new("Request timed out", WebExceptionStatus.Timeout);
+            HttpRequestException exception = CreateTransportFailure(WebExceptionStatus.Timeout);
 
             CottonAutomaticSyncFailureKind actual = CottonAutomaticSyncFailureClassifier.Classify(exception);
 
@@ -75,7 +88,7 @@ namespace Cotton.Mobile.Tests
         [InlineData(WebExceptionStatus.UnknownError)]
         public void OtherWebFailuresDoNotBecomeUnlimitedNetworkRetries(WebExceptionStatus status)
         {
-            WebException exception = new("Request failed", status);
+            HttpRequestException exception = CreateTransportFailure(status);
 
             CottonAutomaticSyncFailureKind actual = CottonAutomaticSyncFailureClassifier.Classify(exception);
 
@@ -107,6 +120,15 @@ namespace Cotton.Mobile.Tests
             bool expected)
         {
             Assert.Equal(expected, CottonAutomaticSyncRetryPolicy.IsRetryable(failureKind));
+        }
+
+        private static HttpRequestException CreateTransportFailure(
+            WebExceptionStatus status,
+            Exception? cause = null)
+        {
+            return new HttpRequestException(
+                "Request failed",
+                new WebException("Request failed", cause, status, response: null));
         }
     }
 }

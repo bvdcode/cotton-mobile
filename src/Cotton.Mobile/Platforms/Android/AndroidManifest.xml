@@ -8,6 +8,7 @@
 		android:roundIcon="@mipmap/cotton_app_icon_round"
 		android:supportsRtl="true"
 		android:usesCleartextTraffic="true"></application>
+	<uses-sdk android:targetSdkVersion="36" />
 	<queries>
 		<intent>
 			<action android:name="android.intent.action.VIEW" />

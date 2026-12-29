@@ -88,25 +88,9 @@ namespace Cotton.Mobile.Services
                 return CottonAutomaticSyncFailureKind.ServerRejectedRequest;
             }
 
-            if (exception is HttpRequestException)
+            if (exception is HttpRequestException requestFailure)
             {
-                return CottonAutomaticSyncFailureKind.NetworkUnavailable;
-            }
-
-            if (exception is WebException webException)
-            {
-                return webException.Status switch
-                {
-                    WebExceptionStatus.NameResolutionFailure
-                        or WebExceptionStatus.ProxyNameResolutionFailure
-                        or WebExceptionStatus.ConnectFailure
-                        or WebExceptionStatus.ConnectionClosed
-                        or WebExceptionStatus.KeepAliveFailure
-                        or WebExceptionStatus.ReceiveFailure
-                        or WebExceptionStatus.SendFailure => CottonAutomaticSyncFailureKind.NetworkUnavailable,
-                    WebExceptionStatus.Timeout => CottonAutomaticSyncFailureKind.TimedOut,
-                    _ => CottonAutomaticSyncFailureKind.Unexpected,
-                };
+                return ClassifyRequestFailure(requestFailure);
             }
 
             if (exception is UnauthorizedAccessException)
@@ -130,6 +114,29 @@ namespace Cotton.Mobile.Services
             }
 
             return CottonAutomaticSyncFailureKind.Unexpected;
+        }
+
+        private static CottonAutomaticSyncFailureKind ClassifyRequestFailure(HttpRequestException exception)
+        {
+            if (exception.InnerException is not WebException transportFailure)
+            {
+                return CottonAutomaticSyncFailureKind.NetworkUnavailable;
+            }
+
+            return transportFailure.Status switch
+            {
+                WebExceptionStatus.NameResolutionFailure
+                    or WebExceptionStatus.ProxyNameResolutionFailure
+                    or WebExceptionStatus.ConnectFailure
+                    or WebExceptionStatus.ConnectionClosed
+                    or WebExceptionStatus.KeepAliveFailure
+                    or WebExceptionStatus.ReceiveFailure
+                    or WebExceptionStatus.SendFailure => CottonAutomaticSyncFailureKind.NetworkUnavailable,
+                WebExceptionStatus.UnknownError when transportFailure.InnerException is not null =>
+                    CottonAutomaticSyncFailureKind.NetworkUnavailable,
+                WebExceptionStatus.Timeout => CottonAutomaticSyncFailureKind.TimedOut,
+                _ => CottonAutomaticSyncFailureKind.Unexpected,
+            };
         }
 
         private static CottonAutomaticSyncFailureKind ClassifyApiStatus(HttpStatusCode statusCode)

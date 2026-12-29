@@ -20,7 +20,7 @@ The current app provides upload-only backup. It does not automatically replace c
 ## Android App
 
 - Package ID: `dev.cottoncloud.app`
-- Target framework: `.NET MAUI / net10.0-android`
+- Target framework: `.NET MAUI / net11.0-android`
 
 ### Releases
 
@@ -44,20 +44,14 @@ Release names use `<product name> <version>`, such as `Cotton Mobile 1.0.69`. Gi
 
 ## Development
 
-Android builds use .NET SDK 10.0.301, Android workload 36.1.2, Android SDK 36 and JDK 21. Install the workload with `dotnet workload install maui-android --skip-manifest-update`.
+Android builds use .NET SDK 11.0.101, workload set 11.0.101.2, Android SDK 37.0 and JDK 21. The app targets Android API 36. Install the workload with `dotnet workload install maui-android`; `global.json` selects the workload set.
 
-Build the WorkManager binding before restoring the solution:
-
-```shell
-pwsh -NoProfile -File scripts/mobile/build-workmanager-binding.ps1 -AndroidSdkDirectory <Android SDK> -JavaSdkDirectory <JDK 21>
-```
-
-The script downloads hash-pinned official WorkManager 2.12.0 and binding sources, restores locked dependencies, and packs `2.12.0-cotton.1` into the local `artifacts/workmanager/feed`. Android CI runs the same step. WorkManager 2.12.0 prevents late cancellation from removing a newly scheduled periodic job. Background timing in Optimized still requires device validation.
+WorkManager 2.12.0 prevents late cancellation from removing a newly scheduled periodic job. Background timing in Optimized still requires device validation.
 
 ```shell
 dotnet restore Cotton.Mobile.slnx
 dotnet test --project src/Cotton.Mobile.Tests/Cotton.Mobile.Tests.csproj
-dotnet build src/Cotton.Mobile/Cotton.Mobile.csproj -f net10.0-android -c Debug
+dotnet build src/Cotton.Mobile/Cotton.Mobile.csproj -f net11.0-android -c Debug
 ```
 
 ### Upload UI verification
@@ -65,7 +59,7 @@ dotnet build src/Cotton.Mobile/Cotton.Mobile.csproj -f net10.0-android -c Debug
 The emulator checks exercise offline commands, pause availability during uploads, source selection, scrolling, and the default setting for keeping originals. They use display fixtures without a server account. Authenticated uploads and server-copy integrity require a separate integration test.
 
 ```shell
-dotnet build src/Cotton.Mobile/Cotton.Mobile.csproj -f net10.0-android -c Debug -p:CottonUiTests=true -p:OutputPath=bin/UploadUiTests/
+dotnet build src/Cotton.Mobile/Cotton.Mobile.csproj -f net11.0-android -c Debug -p:CottonUiTests=true -p:OutputPath=bin/UploadUiTests/
 adb -s emulator-5554 install -r src/Cotton.Mobile/bin/UploadUiTests/dev.cottoncloud.app.debug-Signed.apk
 python -m pip install -r scripts/mobile/requirements-ui.txt
 python scripts/mobile/test-android-upload-ui.py --serial emulator-5554 --output .qa/upload-ui --full

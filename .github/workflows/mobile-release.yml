@@ -131,6 +131,8 @@ jobs:
           chmod 600 "$RUNNER_TEMP/cotton-upload.keystore"
 
       - name: Publish signed APK and AAB
+        env:
+          LINT_OPTS: -Didea.max.intellisense.filesize=4096
         run: |
           dotnet publish "$PROJECT_PATH" \
             -f net11.0-android \
